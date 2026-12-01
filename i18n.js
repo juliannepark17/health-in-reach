@@ -1,0 +1,103 @@
+/* Health In Reach: the words on the public pages, per language.
+   To add a language: copy the whole "en" block, change the code (for example "vi"),
+   translate the text on the right-hand side, and add the language in the dashboard
+   under Categories > Languages with the same code. Missing entries fall back to English. */
+(function (H) {
+  var STR = {
+    en: {
+      skip: 'Skip to content', nav_find: 'Find tools', nav_all: 'All tools', nav_guides: 'Start a project', nav_request: 'Request a tool', nav_kit: 'My kit',
+      lang_label: 'Language', team: 'Team sign in', loading: 'Loading tools…',
+      load_err: 'The tools didn’t load. Check your connection, then reload the page.',
+      not_connected: 'This site isn’t connected to its database yet. Add your Supabase details to config.js.',
+      sentence: 'Show me tools for {a} in {p} about {t}.', any_a: 'everyone', any_p: 'any place', any_t: 'any topic',
+      who: 'Who the tools are for', place: 'Place', topic: 'Topic',
+      fit_one: '1 tool fits', fit_n: '{n} tools fit', see_all: 'See all {n} tools', see_all_btn: 'See all tools',
+      none_pub: 'No tools have been published yet.', none_fit: 'No tools fit that combination yet. Change one of the choices above, or browse everything.',
+      tell_us: 'Tell us what you need',
+      all_title: 'All tools', search: 'Search tools', all_topics: 'All topics', all_formats: 'All types', none_match: 'Nothing matches. Clear the search or pick a different filter.', other: 'Other',
+      kit_title: 'My kit', kit_intro: 'The tools you picked, kept on this device so you can come back to them.',
+      kit_empty: 'Your kit is empty. Add tools as you find them and they will be listed here.', kit_add: 'Add to my kit', kit_rm: 'Remove from my kit',
+      guides_title: 'Start a project', guides_intro: 'Step-by-step guides for nonprofits and students who want to turn these tools into a project with a community partner.',
+      guides_empty: 'No guides have been published yet.', guide_parts: 'In this guide', part_of: 'Part of the guide:',
+      back: 'Back to all tools', for_who: 'For {who}', everyone: 'everyone', in_where: ' in {where}',
+      open_file: 'Open the file', open_link: 'Open the link', watch: 'Watch the video', updated: 'Updated {date}',
+      not_in_lang: 'This tool isn’t available in {lang} yet. Showing it in {other}.', also_in: 'Also available in:',
+      gone_title: 'This tool isn’t available', gone_body: 'It may have been removed or renamed.',
+      ch_title: 'What changed and why', ch_none: 'No revisions yet. When this tool is updated because of community feedback, the change is recorded here.',
+      fb_title: 'Did you try this? Tell us how it went', fb_intro: 'Your answer goes to the people who maintain this tool. They revise tools based on what communities report.',
+      fb_how: 'How did it go?', fb_worked: 'It worked', fb_partly: 'It partly worked', fb_didnt: 'It didn’t work',
+      fb_what: 'What happened?', fb_what_hint: 'What helped, what was confusing, what you would change. Please don’t include private health details.',
+      fb_as: 'You are answering as', no_answer: 'Prefer not to say', fb_where: 'Where did you use it?', where_ph: 'Town, region or kind of place',
+      fb_send: 'Send feedback', fb_sent_t: 'Feedback sent', fb_sent_b: 'Thank you. The people who maintain this tool will read it and use it when they revise the tool.',
+      fb_choose: 'Choose how it went before sending.', send_fail: 'That didn’t send. Check your connection and send it again.',
+      slow: 'Too many messages were sent from this connection. Wait an hour, then send it again.',
+      rq_title: 'Tell us what you need', rq_intro: 'Looked for something and didn’t find it? Describe it here. The people who maintain this toolkit read every request and use them to decide what to make next.',
+      rq_need: 'What would help you or your community?', rq_private: 'Be specific, for example: where the cooling centers are near me. Please don’t include private health details.', rq_topic: 'Topic', not_sure: 'Not sure',
+      rq_as: 'You are asking as', rq_where: 'Your town, city or ZIP code', rq_contact: 'How to reach you', rq_contact_hint: 'Optional. Only if you’d like a reply.', rq_contact_ph: 'Email or phone',
+      rq_send: 'Send request', rq_sent_t: 'Request sent', rq_sent_b: 'Thank you. Requests like yours decide which tools get made next.', rq_empty: 'Describe what you need before sending.', rq_back: 'Back to the tools',
+      add_all: 'Add all {n} to my kit', kit_clear: 'Empty my kit',
+      rq_kind: 'What kind of tool would help?', any_kind: 'Any kind',
+      rq_where_hint: 'So we know where this is needed. We don’t ask for your name.', rq_place_ph: 'For example: Watsonville, or 95076', rq_place_empty: 'Add your town, city or ZIP code before sending.',
+      fix_title: 'Something wrong with this tool?', fix_open: 'Report a problem', fix_intro: 'Tell us what needs fixing. You don’t need to give your name.',
+      fix_what: 'What is wrong?', fix_outdated: 'It is out of date', fix_incorrect: 'Something is incorrect', fix_unclear: 'It is hard to understand', fix_broken: 'A link or file doesn’t work',
+      fix_translation: 'The translation has a problem', fix_local: 'It doesn’t fit my area', fix_other: 'Something else',
+      fix_detail: 'What should change?', fix_send: 'Send', fix_sent: 'Thank you. Your report was sent to the people who maintain this tool.', fix_choose: 'Choose what is wrong before sending.',
+      step_of: 'Step {n} of {total}', next_step: 'Next step', prev_step: 'Previous step', step_done: 'Mark this step done', step_undo: 'Done. Undo', progress: '{n} of {total} steps done', done_label: 'Done',
+      pj_cta: 'Running a project with these tools? Tell us about it, so we can support you and learn from it.', pj_title: 'Tell us about your project',
+      pj_intro: 'Share what you are working on. The people who maintain this toolkit read every report, and use them to improve the guides.',
+      pj_what: 'What problem are you working on, and what have you done or planned?', pj_where: 'Where is the project?', pj_as: 'You are', pj_send: 'Send', pj_sent_t: 'Project sent', pj_sent_b: 'Thank you for telling us.', pj_empty: 'Describe your project before sending.',
+      hp: 'Leave this field empty'
+    },
+    es: {
+      skip: 'Ir al contenido', nav_find: 'Buscar herramientas', nav_all: 'Todas las herramientas', nav_guides: 'Iniciar un proyecto', nav_request: 'Pedir una herramienta', nav_kit: 'Mi kit',
+      lang_label: 'Idioma', team: 'Acceso del equipo', loading: 'Cargando herramientas…',
+      load_err: 'No se pudieron cargar las herramientas. Revise su conexión y vuelva a cargar la página.',
+      not_connected: 'Este sitio aún no está conectado a su base de datos.',
+      sentence: 'Quiero ver herramientas para {a} en {p} sobre {t}.', any_a: 'todas las personas', any_p: 'cualquier lugar', any_t: 'cualquier tema',
+      who: 'Para quién son las herramientas', place: 'Lugar', topic: 'Tema',
+      fit_one: '1 herramienta le sirve', fit_n: '{n} herramientas le sirven', see_all: 'Ver las {n} herramientas', see_all_btn: 'Ver todas las herramientas',
+      none_pub: 'Todavía no se han publicado herramientas.', none_fit: 'Todavía no hay herramientas para esa combinación. Cambie una de las opciones de arriba o vea todo.',
+      tell_us: 'Díganos qué necesita',
+      all_title: 'Todas las herramientas', search: 'Buscar herramientas', all_topics: 'Todos los temas', all_formats: 'Todos los tipos', none_match: 'No hay resultados. Borre la búsqueda o elija otro filtro.', other: 'Otros',
+      kit_title: 'Mi kit', kit_intro: 'Las herramientas que eligió, guardadas en este dispositivo para que pueda volver a ellas.',
+      kit_empty: 'Su kit está vacío. Agregue herramientas a medida que las encuentre y aparecerán aquí.', kit_add: 'Agregar a mi kit', kit_rm: 'Quitar de mi kit',
+      guides_title: 'Iniciar un proyecto', guides_intro: 'Guías paso a paso para organizaciones y estudiantes que quieren convertir estas herramientas en un proyecto con un socio comunitario.',
+      guides_empty: 'Todavía no se han publicado guías.', guide_parts: 'En esta guía', part_of: 'Parte de la guía:',
+      back: 'Volver a todas las herramientas', for_who: 'Para {who}', everyone: 'todas las personas', in_where: ' en {where}',
+      open_file: 'Abrir el archivo', open_link: 'Abrir el enlace', watch: 'Ver el video', updated: 'Actualizado el {date}',
+      not_in_lang: 'Esta herramienta aún no está disponible en {lang}. Se muestra en {other}.', also_in: 'También disponible en:',
+      gone_title: 'Esta herramienta no está disponible', gone_body: 'Es posible que se haya eliminado o cambiado de nombre.',
+      ch_title: 'Qué cambió y por qué', ch_none: 'Todavía no hay revisiones. Cuando esta herramienta se actualice a partir de los comentarios de la comunidad, el cambio se anotará aquí.',
+      fb_title: '¿La probó? Cuéntenos cómo le fue', fb_intro: 'Su respuesta llega a las personas que mantienen esta herramienta. Ellas la revisan según lo que informan las comunidades.',
+      fb_how: '¿Cómo le fue?', fb_worked: 'Funcionó', fb_partly: 'Funcionó en parte', fb_didnt: 'No funcionó',
+      fb_what: '¿Qué pasó?', fb_what_hint: 'Qué ayudó, qué fue confuso, qué cambiaría. Por favor, no incluya datos privados de salud.',
+      fb_as: 'Responde como', no_answer: 'Prefiero no decirlo', fb_where: '¿Dónde la usó?', where_ph: 'Pueblo, región o tipo de lugar',
+      fb_send: 'Enviar comentario', fb_sent_t: 'Comentario enviado', fb_sent_b: 'Gracias. Las personas que mantienen esta herramienta lo leerán y lo usarán al revisarla.',
+      fb_choose: 'Elija cómo le fue antes de enviar.', send_fail: 'No se pudo enviar. Revise su conexión y envíelo de nuevo.',
+      slow: 'Se enviaron demasiados mensajes desde esta conexión. Espere una hora y envíelo de nuevo.',
+      rq_title: 'Díganos qué necesita', rq_intro: '¿Buscó algo y no lo encontró? Descríbalo aquí. Las personas que mantienen este kit leen cada pedido y los usan para decidir qué crear después.',
+      rq_need: '¿Qué le ayudaría a usted o a su comunidad?', rq_private: 'Sea específico, por ejemplo: dónde están los centros de enfriamiento cerca de mí. Por favor, no incluya datos privados de salud.', rq_topic: 'Tema', not_sure: 'No estoy seguro',
+      rq_as: 'Pregunta como', rq_where: 'Su pueblo, ciudad o código postal', rq_contact: 'Cómo comunicarnos con usted', rq_contact_hint: 'Opcional. Solo si desea una respuesta.', rq_contact_ph: 'Correo electrónico o teléfono',
+      rq_send: 'Enviar pedido', rq_sent_t: 'Pedido enviado', rq_sent_b: 'Gracias. Pedidos como el suyo deciden qué herramientas se crean después.', rq_empty: 'Describa lo que necesita antes de enviar.', rq_back: 'Volver a las herramientas',
+      add_all: 'Agregar las {n} a mi kit', kit_clear: 'Vaciar mi kit',
+      rq_kind: '¿Qué tipo de herramienta le ayudaría?', any_kind: 'Cualquier tipo',
+      rq_where_hint: 'Para saber dónde se necesita. No le pedimos su nombre.', rq_place_ph: 'Por ejemplo: Watsonville, o 95076', rq_place_empty: 'Agregue su pueblo, ciudad o código postal antes de enviar.',
+      fix_title: '¿Hay algún problema con esta herramienta?', fix_open: 'Informar de un problema', fix_intro: 'Díganos qué hay que corregir. No necesita dar su nombre.',
+      fix_what: '¿Cuál es el problema?', fix_outdated: 'Está desactualizada', fix_incorrect: 'Algo es incorrecto', fix_unclear: 'Es difícil de entender', fix_broken: 'Un enlace o archivo no funciona',
+      fix_translation: 'La traducción tiene un problema', fix_local: 'No se ajusta a mi zona', fix_other: 'Otra cosa',
+      fix_detail: '¿Qué debería cambiar?', fix_send: 'Enviar', fix_sent: 'Gracias. Su informe llegó a las personas que mantienen esta herramienta.', fix_choose: 'Elija cuál es el problema antes de enviar.',
+      step_of: 'Paso {n} de {total}', next_step: 'Paso siguiente', prev_step: 'Paso anterior', step_done: 'Marcar este paso como hecho', step_undo: 'Hecho. Deshacer', progress: '{n} de {total} pasos hechos', done_label: 'Hecho',
+      pj_cta: '¿Tiene un proyecto con estas herramientas? Cuéntenos, para poder apoyarle y aprender de él.', pj_title: 'Cuéntenos sobre su proyecto',
+      pj_intro: 'Comparta en qué está trabajando. Las personas que mantienen este kit leen cada informe y los usan para mejorar las guías.',
+      pj_what: '¿En qué problema trabaja y qué ha hecho o planeado?', pj_where: '¿Dónde es el proyecto?', pj_as: 'Usted es', pj_send: 'Enviar', pj_sent_t: 'Proyecto enviado', pj_sent_b: 'Gracias por contarnos.', pj_empty: 'Describa su proyecto antes de enviar.',
+      hp: 'Deje este campo vacío'
+    }
+  };
+  H.STR = STR;
+  /* t('key', {n: 3}) returns the text in the visitor's language, or English if it's missing */
+  H.t = function (key, vars) {
+    var base = (H.st.lang || 'en').split('-')[0];
+    var s = (STR[H.st.lang] && STR[H.st.lang][key]) || (STR[base] && STR[base][key]) || STR.en[key] || key;
+    return s.replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] != null ? vars[k] : m; });
+  };
+})(window.HIR);
