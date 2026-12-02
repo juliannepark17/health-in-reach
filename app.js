@@ -66,7 +66,7 @@
 
   function loadAdmin() {
     if (document.getElementById('admin-js')) return;
-    var s = document.createElement('script'); s.id = 'admin-js'; s.src = 'js/admin.js'; s.onload = function () { H.render(); };
+    var s = document.createElement('script'); s.id = 'admin-js'; s.src = 'admin.js'; s.onload = function () { H.render(); };
     document.body.appendChild(s);
     api.loadAuth().catch(function (e) { H.authError = e.message; H.render(); });
   }
