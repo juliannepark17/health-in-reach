@@ -119,11 +119,12 @@
       return '<button class="btn small ghost" data-action="lang" data-code="' + esc(k) + '">' + esc(P.langName(k)) + '</button>';
     }).join(' ') + '</p>' : '';
     var media = '', actions = '';
-    if (f.file_path) {
-      var u = esc(api.fileUrl(f.file_path)), ty = f.file_type || '';
+    var fl = (m[st.lang] && m[st.lang].file_path && st.lang !== f.default_language) ? m[st.lang] : f;   // this language's own file, or the main one
+    if (fl.file_path) {
+      var u = esc(api.fileUrl(fl.file_path)), ty = fl.file_type || '';
       if (/^image\//.test(ty)) media = '<img class="media" loading="lazy" src="' + u + '" alt="' + esc(x.title) + '">';
       else if (/^video\//.test(ty)) media = '<video class="media" controls preload="none" src="' + u + '"></video>';
-      else actions += '<a class="btn" href="' + u + '" target="_blank" rel="noopener">' + t('open_file') + ' (PDF, ' + H.size(f.file_size) + ')</a>';
+      else actions += '<a class="btn" href="' + u + '" target="_blank" rel="noopener">' + t('open_file') + ' (PDF, ' + H.size(fl.file_size) + ')</a>';
     }
     if (f.external_url && /^https?:\/\//i.test(f.external_url)) actions += '<a class="btn" href="' + esc(f.external_url) + '" target="_blank" rel="noopener">' + t(f.kind === 'video' ? 'watch' : 'open_link') + '</a>';
     if (!o.preview) actions += kitBtn(f.id);

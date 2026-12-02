@@ -94,14 +94,15 @@
   function fromSnap(s) {
     var p = blank();
     Object.keys(p).forEach(function (k) { if (s[k] != null && k !== 'tr') p[k] = s[k]; });
-    (s.translations || []).forEach(function (x) { p.tr[x.language_code] = { title: x.title || '', summary: x.summary || '', body: x.body || '' }; });
+    (s.translations || []).forEach(function (x) { p.tr[x.language_code] = { title: x.title || '', summary: x.summary || '', body: x.body || '', file_path: x.file_path || '', file_name: x.file_name || '', file_type: x.file_type || '', file_size: x.file_size || '' }; });
     return p;
   }
   function toPayload(status) {
     var p = JSON.parse(JSON.stringify(A.ed.p));
     p.translations = Object.keys(p.tr).map(function (code) { return Object.assign({ language_code: code }, p.tr[code]); }).filter(function (x) { return (x.title || '').trim(); });
     delete p.tr; p.status = status;
-    if (['pdf', 'image', 'video'].indexOf(p.kind) < 0) { p.file_path = p.file_name = p.file_type = p.file_size = ''; }
+    if (['pdf', 'image', 'video'].indexOf(p.kind) < 0) { [p].concat(p.translations).forEach(function (o) { o.file_path = o.file_name = o.file_type = o.file_size = ''; }); }
+    p.translations.forEach(function (x) { if (x.language_code === p.default_language) x.file_path = x.file_name = x.file_type = x.file_size = ''; });
     if (['video', 'link'].indexOf(p.kind) < 0) p.external_url = '';
     if (p.kind === 'guide') p.guide_id = '';
     p.guide_position = parseInt(p.guide_position, 10) || 0;
@@ -111,11 +112,19 @@
     var p = A.ed.p, main = p.tr[p.default_language];
     if (!main || !(main.title || '').trim()) return 'Add a title in the main language (' + P.langName(p.default_language) + ').';
     if (p.external_url && !/^https?:\/\//i.test(p.external_url.trim())) return 'The link must start with https://';
+    var lost = Object.keys(p.tr).filter(function (c) { return c !== p.default_language && p.tr[c].file_path && !(p.tr[c].title || '').trim(); })[0];
+    if (lost) return 'Add a title in ' + P.langName(lost) + ' so its file can be saved.';
     if (status !== 'published') return '';
-    if ((p.kind === 'pdf' || p.kind === 'image') && !p.file_path) return 'Upload the file before publishing.';
+    if ((p.kind === 'pdf' || p.kind === 'image') && !p.file_path) return 'Upload the ' + P.langName(p.default_language) + ' file before publishing. It is the main language of this resource.';
     if (p.kind === 'video' && !p.file_path && !p.external_url) return 'Upload a video or add a video link before publishing.';
     if (p.kind === 'link' && !p.external_url) return 'Add the link before publishing.';
     return '';
+  }
+  /* Where the file for the language being edited is kept: on the resource for the main language, on the translation otherwise */
+  function fileHolder() {
+    var e = A.ed, p = e.p;
+    if (e.lang === p.default_language) return p;
+    return p.tr[e.lang] = p.tr[e.lang] || { title: '', summary: '', body: '' };
   }
   function loadExtras(id) {
     return Promise.all([
@@ -199,8 +208,10 @@
     var tr = p.tr[e.lang] || { title: '', summary: '', body: '' }, isFile = ['pdf', 'image', 'video'].indexOf(p.kind) >= 0;
     var accept = { pdf: 'application/pdf', image: 'image/png,image/jpeg,image/webp,image/gif', video: 'video/mp4,video/webm' }[p.kind];
     var guides = c.resources.filter(function (r) { return r.kind === 'guide' && r.id !== p.id; }).map(function (r) { return [r.id, title(r)]; });
-    var file = !isFile ? '' : '<div class="panel" style="margin:0 0 1.1rem"><span class="lab">File</span>' +
-      (p.file_path ? '<p>' + esc(p.file_name) + ' (' + H.size(p.file_size) + ') <a href="' + esc(api.fileUrl(p.file_path)) + '" target="_blank" rel="noopener">Open</a> <button class="btn small ghost" data-action="ed-file-rm">Remove</button></p>' : '') +
+    var F = fileHolder(), others = c.languages.filter(function (l) { return l.code !== e.lang && (l.code === p.default_language ? p.file_path : (p.tr[l.code] || {}).file_path); }).map(function (l) { return l.name; });
+    var file = !isFile ? '' : '<div class="panel" style="margin:0 0 1.1rem"><span class="lab">File for ' + esc(P.langName(e.lang)) + '</span>' +
+      (c.languages.length > 1 ? '<p class="hint">Each language can have its own file. Switch language above to add another.' + (others.length ? ' Already added: ' + esc(others.join(', ')) + '.' : '') + (e.lang !== p.default_language && !F.file_path ? ' Without one, ' + esc(P.langName(e.lang)) + ' readers get the ' + esc(P.langName(p.default_language)) + ' file.' : '') + '</p>' : '') +
+      (F.file_path ? '<p>' + esc(F.file_name) + ' (' + H.size(F.file_size) + ') <a href="' + esc(api.fileUrl(F.file_path)) + '" target="_blank" rel="noopener">Open</a> <button class="btn small ghost" data-action="ed-file-rm">Remove</button></p>' : '') +
       (e.uploading ? '<p class="muted">Uploading… keep this page open.</p>' : '<input type="file" id="ed-file" accept="' + accept + '" aria-label="Choose a file">') +
       '<p class="hint">' + (p.kind === 'pdf' ? 'PDF' : p.kind === 'image' ? 'PNG, JPG, WebP or GIF' : 'MP4 or WebM') + ', up to 50 MB.' + (p.kind === 'video' ? ' For longer videos, use a link instead.' : '') + '</p></div>';
     var link = ['video', 'link'].indexOf(p.kind) < 0 ? '' : inp(p.kind === 'video' ? 'Or link to the video' : 'Link', 'data-ed="external_url"', p.external_url, { ph: 'https://', type: 'url', hint: p.kind === 'video' ? 'YouTube, Vimeo or any other address.' : '' });
@@ -221,7 +232,7 @@
       file + link +
       '<div class="cols"><div>' + pickOne('Resource type', 'data-ed="format_id"', c.formats.map(function (f) { return [f.id, f.name]; }), p.format_id, 'None') +
       inp('Time needed', 'data-ed="time_needed"', p.time_needed, { ph: 'For example: 10 minutes', max: 80 }) +
-      pickOne('Main language', 'data-ed="default_language"', c.languages.map(function (l) { return [l.code, l.name]; }), p.default_language, '', 'Shown to visitors when their language isn’t available.') +
+      pickOne('Main language', 'data-ed="default_language" data-rerender', c.languages.map(function (l) { return [l.code, l.name]; }), p.default_language, '', 'Shown to visitors when their language isn’t available.') +
       (p.kind === 'guide' ? '<p class="hint">To fill this guide, open each resource that belongs in it and choose this guide under “Part of a guide”.</p>' :
         pickOne('Part of a guide', 'data-ed="guide_id" data-rerender', guides, p.guide_id, 'No, it stands alone') +
         (p.guide_id ? inp('Position in the guide', 'data-ed="guide_position"', p.guide_position, { type: 'number', hint: '1 comes first.' }) : '')) + '</div><div>' +
@@ -337,6 +348,12 @@
     var el = ev.target, e = A.ed;
     if (el.hasAttribute('data-aq')) { A.q = el.value; document.getElementById('res-rows').innerHTML = resRows(); return; }
     if (!e) return;
+    if (el.dataset.ed === 'default_language' && el.value !== e.p.default_language) {
+      // the main language's file lives on the resource, so move files along with the change
+      var p = e.p, old = p.default_language, K = ['file_path', 'file_name', 'file_type', 'file_size'], was = {}, next = p.tr[el.value] || {};
+      K.forEach(function (k) { was[k] = p[k] || ''; p[k] = next[k] || ''; next[k] = ''; });
+      if (was.file_path) { p.tr[old] = p.tr[old] || { title: '', summary: '', body: '' }; K.forEach(function (k) { p.tr[old][k] = was[k]; }); }
+    }
     if (el.dataset.ed) { e.p[el.dataset.ed] = el.value; e.dirty = true; }
     else if (el.dataset.tr) { (e.p.tr[e.lang] = e.p.tr[e.lang] || { title: '', summary: '', body: '' })[el.dataset.tr] = el.value; e.dirty = true; }
     else if (el.hasAttribute('data-ednote')) e.note = el.value;
@@ -349,7 +366,7 @@
       var file = el.files[0], bad = api.checkFile(file, e.p.kind);
       if (bad) { e.err = bad; H.render(); return; }
       e.err = ''; e.uploading = true; H.render();
-      api.upload(file).then(function (info) { Object.assign(e.p, info); e.dirty = true; e.uploading = false; H.render(); H.toast('File uploaded. Save to keep it.'); })
+      api.upload(file).then(function (info) { Object.assign(fileHolder(), info); e.dirty = true; e.uploading = false; H.render(); H.toast('File uploaded. Save to keep it.'); })
         .catch(function (x) { e.uploading = false; e.err = 'The upload didn’t go through: ' + (x.message || 'try again') + '.'; H.render(); });
       return;
     }
@@ -377,7 +394,7 @@
     else if (a === 'ed-preview') A.preview = true;
     else if (a === 'ed-preview-off') A.preview = false;
     else if (a === 'ed-save') { saveEd(d.s); return; }
-    else if (a === 'ed-file-rm') { e.p.file_path = e.p.file_name = e.p.file_type = e.p.file_size = ''; e.dirty = true; }
+    else if (a === 'ed-file-rm') { var fh = fileHolder(); fh.file_path = fh.file_name = fh.file_type = fh.file_size = ''; e.dirty = true; }
     else if (a === 'ed-restore') {
       var v = e.versions.filter(function (x) { return String(x.version) === d.v; })[0]; if (!v) return;
       var id = e.p.id, status = e.p.status; e.p = fromSnap(v.snapshot); e.p.id = id; e.p.status = status; e.lang = e.p.default_language; e.dirty = true;
@@ -385,8 +402,8 @@
     }
     else if (a === 'ed-delete') {
       if (!confirmFirst('del')) return;
-      var path = e.p.file_path;
-      api.remove('resources', 'id=eq.' + e.p.id).then(function () { if (path) api.removeFile(path); A.ed = null; st.full = {}; H.toast('Deleted'); return reload(); }).catch(fail); return;
+      var paths = [e.p.file_path].concat(Object.keys(e.p.tr).map(function (c) { return e.p.tr[c].file_path; })).filter(Boolean);
+      api.remove('resources', 'id=eq.' + e.p.id).then(function () { paths.forEach(api.removeFile); A.ed = null; st.full = {}; H.toast('Deleted'); return reload(); }).catch(fail); return;
     }
     else if (a === 'tag-add') {
       var name = document.getElementById('new-tag').value.trim(); if (!name) return;
